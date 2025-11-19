@@ -22,14 +22,14 @@ app.use(
 // ⭐ SERVE STATIC FILES
 app.use(express.static(path.join(__dirname, "public")));
 
-// ⭐ CONNECT TO MONGODB
+// ⭐ CONNECT TO MONGODB (Render + Atlas)
 mongoose
-  .connect("mongodb://127.0.0.1:27017/myappdb", {
+  .connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   })
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log("Mongo Error:", err));
+  .then(() => console.log("⭐ MongoDB Connected"))
+  .catch((err) => console.log("❌ Mongo Error:", err));
 
 // ⭐ USER SCHEMA
 const userSchema = new mongoose.Schema({
@@ -155,5 +155,6 @@ app.get("/logout", (req, res) => {
   });
 });
 
-// ⭐ START SERVER
-app.listen(3000, () => console.log("Server running on port 3000"));
+// ⭐ START SERVER (PORT FOR RENDER)
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("⭐ Server running on port " + PORT));
