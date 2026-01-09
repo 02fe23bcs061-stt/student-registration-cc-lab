@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
@@ -23,13 +24,21 @@ app.use(
 app.use(express.static(path.join(__dirname, "public")));
 
 // ⭐ CONNECT TO MONGODB (Render + Atlas)
+if (!process.env.MONGODB_URI) {
+  console.error("❌ ERROR: MONGODB_URI not set in environment variables");
+  process.exit(1);
+}
+
 mongoose
   .connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   })
-  .then(() => console.log("⭐ MongoDB Connected"))
-  .catch((err) => console.log("❌ Mongo Error:", err));
+  .then(() => console.log("⭐ MongoDB Connected Successfully"))
+  .catch((err) => {
+    console.error("❌ MongoDB Connection Error:", err.message);
+    process.exit(1);
+  });
 
 // ⭐ USER SCHEMA
 const userSchema = new mongoose.Schema({
